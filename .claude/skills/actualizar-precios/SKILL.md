@@ -24,3 +24,7 @@ description: Actualiza los precios de Alemania y España en datos.js. Usar cuand
 - Colección `ofertas`: un documento por modelo (`g01`…), con `{g, anuncios, nicho, referencias, fecha}`. Cámbialos con `db_write` o `db_write_files` y copia lo mismo en `ofertas.js`.
 - Compara siempre el mismo motor. Pon en `nEs` cuántos anuncios españoles has usado y en `nota` cualquier duda.
 - Actualiza también `venta: {d, n}` de cada documento: mediana de "días en venta" en AutoUncle España del mismo modelo y cuántos anuncios has mirado. Copia lo mismo en `VENTA` de `revision.js`.
+
+## Revisión mensual (modo ahorro)
+- Máximo 20 consultas web: los 8 documentos de `ofertas` con `fecha` más antigua, una página de Alemania y una de España por modelo (AutoUncle). No consultes AutoScout24 ni mobile.de.
+- Calcula `es` con `precio_es.py`, igual que los datos iniciales. No hace falta actualizar la app: lee la base de datos sola.

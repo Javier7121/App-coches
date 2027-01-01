@@ -15,7 +15,7 @@ Abre `index.html` en un navegador; no hay que instalar nada.
 - No hay conexión en directo: AutoScout24 y mobile.de restringen la extracción automática. Una conexión en directo requiere un acceso autorizado por ellos.
 - El impuesto de matriculación es una aproximación; en varios modelos parte de un precio de nuevo estimado y del porcentaje de Hacienda por años. Confirma fiscalidad y costes con una gestoría.
 
-## Revisiones semanales
+## Revisiones mensuales
 La app publicada en Claude guarda cada revisión en su base de datos. La carpeta `semanas/` tiene una copia de cada una. Abierta fuera de Claude, la app usa solo `datos.js`.
 
 ## Ofertas
