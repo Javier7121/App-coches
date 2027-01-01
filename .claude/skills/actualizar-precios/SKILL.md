@@ -19,3 +19,7 @@ description: Actualiza los precios de Alemania y España en datos.js. Usar cuand
 - No cambies los `id` de los anuncios ni las claves de la lista de revisión: el seguimiento del usuario depende de ellos.
 - El seguimiento está en la colección `seguimiento` de la base de datos. No la borres ni la copies al repositorio.
 - Publica también `revision.js`.
+
+## Ofertas en la base de datos
+- Colección `ofertas`: un documento por modelo (`g01`…), con `{g, anuncios, nicho, referencias, fecha}`. Cámbialos con `db_write` o `db_write_files` y copia lo mismo en `ofertas.js`.
+- Compara siempre el mismo motor. Pon en `nEs` cuántos anuncios españoles has usado y en `nota` cualquier duda.

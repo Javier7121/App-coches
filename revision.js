@@ -29,6 +29,54 @@ window.REVISION = {
       ["desagues", "Desagües de la capota limpios: si se atascan, el agua oxida los bajos"],
       ["nivel", "Nivel de aceite correcto, sobre todo en el 2.0"],
       ["capota", "Capota sin roturas, o techo duro que cierra bien"]
+    ],
+    "Z3": [
+      ["subchasis", "Suelo del maletero y anclaje del diferencial: busca grietas o soldaduras"],
+      ["refrig", "Refrigeración: radiador, bomba de agua y termostato, sin fugas ni subidas de temperatura"],
+      ["capota", "Capota y ventana trasera de plástico sin roturas"],
+      ["oxido", "Óxido en aletas, pasos de rueda y bajos"]
+    ],
+    "Z4 E85": [
+      ["capota", "Motor de la capota: se estropea si se atascan los desagües. Ábrela y ciérrala dos veces"],
+      ["direccion", "Dirección sin puntos duros al girar despacio"],
+      ["muelles", "Muelles traseros enteros"],
+      ["aceite", "Fugas de aceite y ralentí estable"]
+    ],
+    "330Ci": [
+      ["subchasis", "Anclajes del eje trasero: es el fallo grave del E46. Míralo en un elevador y busca grietas"],
+      ["refrig", "Refrigeración: vaso de expansión, radiador y bomba de agua"],
+      ["vanos", "Ralentí estable y fuerza a bajas vueltas. Si no, puede ser el VANOS"],
+      ["oxido", "Óxido en aletas delanteras y pasos de rueda"],
+      ["caja", "En el automático, cambios suaves en frío y en caliente"]
+    ],
+    "350Z": [
+      ["uso", "Señales de uso en circuito o derrapes: neumáticos, embrague y piezas modificadas"],
+      ["aceite", "Consumo de aceite, sobre todo en los de 300 CV"],
+      ["embrague", "Embrague y bombín sin fallos"],
+      ["elevalunas", "Elevalunas eléctricos"]
+    ],
+    "TT": [
+      ["aceite", "Consumo de aceite: fallo conocido del 2.0 TFSI de esos años. Mira el nivel y pide facturas"],
+      ["cadena", "Cadena de distribución: sin ruido al arrancar en frío"],
+      ["dsg", "S tronic: salida suave y cambios de aceite hechos"],
+      ["cuadro", "Cuadro digital sin píxeles apagados"]
+    ],
+    "Scirocco": [
+      ["motor", "El 1.4 TSI de 160 CV puede romper pistones: pide medir la compresión"],
+      ["cadena", "Cadena de distribución: sin ruido al arrancar en frío"],
+      ["dsg", "En el DSG, cambios suaves y sin tirones"],
+      ["agua", "Sin agua dentro por las puertas o el techo"]
+    ],
+    "SL": [
+      ["abc", "Suspensión ABC: el coche no se hunde al aparcar. Repararla es muy caro"],
+      ["sbc", "Frenos SBC: pregunta si se cambió la unidad"],
+      ["techo", "Techo duro: sin fugas de aceite hidráulico"],
+      ["electronica", "Batería y electrónica sin avisos"]
+    ],
+    "MR2": [
+      ["aceite", "Consumo de aceite: los primeros podían dañar el motor por los catalizadores"],
+      ["capota", "Capota sin roturas y con la luneta bien pegada"],
+      ["oxido", "Óxido en los bajos y el subchasis trasero"]
     ]
   },
   papeles: [
