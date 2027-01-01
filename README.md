@@ -1,0 +1,18 @@
+# Ingresos pasivos: app de coches
+
+Compara el precio publicado de coches usados en Alemania y España y calcula el beneficio neto por marca, modelo y año. Por defecto supone 4 coches al año, de hasta 2019, traídos conduciendo.
+
+- `index.html`: la app (filtros y ranking por marca, gráfica 3D, cuentas por coche y analizador de anuncios).
+- `datos.js`: los precios, con fuente y número de anuncios.
+- `.claude/skills/actualizar-precios/SKILL.md`: instrucciones para que Claude Code actualice los datos.
+
+Abre `index.html` en un navegador; no hay que instalar nada.
+
+## Límites
+- Las comparaciones por motor son de Coches1, una empresa importadora: tiene interés en que importar salga bien. No menciona el impuesto de matriculación y la app lo suma por defecto.
+- Son precios de anuncio, no de venta final, y mezclan motores, kilómetros y acabados.
+- No hay conexión en directo: AutoScout24 y mobile.de restringen la extracción automática. Una conexión en directo requiere un acceso autorizado por ellos.
+- El impuesto de matriculación es una aproximación. Confirma fiscalidad y costes con una gestoría.
+
+## Revisiones semanales
+La app publicada en Claude guarda cada revisión en su base de datos. La carpeta `semanas/` tiene una copia de cada una. Abierta fuera de Claude, la app usa solo `datos.js`.

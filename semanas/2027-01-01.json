@@ -1,0 +1,88 @@
+{
+ "fecha": "2027-01-01",
+ "resumen": "Primera revisión hecha a mano. El Audi A4 ha bajado en España entre un 6 % y un 19 % frente al dato de noviembre, y casi pierde su ventaja. El Golf, el A3 y el Octavia siguen igual.",
+ "cambios": [
+  {
+   "id": "Audi|A4||2015|0",
+   "es": 12761,
+   "nEs": 16
+  },
+  {
+   "id": "Audi|A4||2016|0",
+   "es": 15900,
+   "nEs": 21
+  },
+  {
+   "id": "Audi|A4||2017|0",
+   "es": 17428,
+   "nEs": 18
+  },
+  {
+   "id": "Audi|A4||2019|0",
+   "es": 18445,
+   "nEs": 22
+  },
+  {
+   "id": "Audi|A4||2022|0",
+   "es": 22990,
+   "nEs": 31
+  },
+  {
+   "id": "Audi|A4||2023|0",
+   "es": 21918,
+   "nEs": 52
+  },
+  {
+   "id": "BMW|Serie 3||2014|0",
+   "es": 12690,
+   "nEs": 45
+  },
+  {
+   "id": "BMW|Serie 3||2022|0",
+   "es": 24849,
+   "nEs": 79
+  },
+  {
+   "id": "BMW|Serie 3||2023|0",
+   "es": 30140,
+   "nEs": 20
+  },
+  {
+   "id": "BMW|Serie 3||2025|0",
+   "es": 42890,
+   "nEs": 19
+  },
+  {
+   "id": "BMW|Serie 1||2023|0",
+   "es": 24745,
+   "nEs": 8
+  },
+  {
+   "id": "BMW|Serie 1||2025|0",
+   "es": 32900,
+   "nEs": 10
+  },
+  {
+   "id": "Kia|Sportage||2022|0",
+   "es": 20272,
+   "nEs": 71
+  },
+  {
+   "id": "Kia|Sportage||2025|0",
+   "es": 27195,
+   "nEs": 52
+  }
+ ],
+ "nuevas": [],
+ "fuentes": [
+  "https://dobacar.com/precios/audi-a4",
+  "https://es.deautos.com/marca/audi/a4",
+  "https://dobacar.com/precios/bmw-serie-3",
+  "https://dobacar.com/precios/bmw-serie-1",
+  "https://dobacar.com/precios/kia-sportage",
+  "https://dobacar.com/precios/volkswagen-golf",
+  "https://dobacar.com/precios/audi-a3",
+  "https://dobacar.com/precios/skoda-octavia",
+  "https://dobacar.com/precios/bmw-x2"
+ ]
+}

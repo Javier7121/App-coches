@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Coches Alemania-España</title>
+<meta name="claude:search" content="Calculadora de beneficio neto por importar coches de segunda mano de Alemania y venderlos en España. Filtra por marca, presupuesto y tamaño de muestra, con ranking de marcas y modelos, gráfica 3D de precio y beneficio y analizador de anuncios. Azul de autopista y amarillo.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="Coches">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1524);--ink:light-dark(#0c1a2e,#eaf1fb);--mute:light-dark(#52617a,#a3b4cc);--line:light-dark(#d3dbe7,#2a3b55);--soft:light-dark(#eef2f8,#14233a);--hero:light-dark(#0b4ea2,#0a3a78);--y:#ffd21f;--pos:light-dark(#0b5fc4,#6aaeff);--neg:light-dark(#c42f1c,#ff8370)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,7vw,3.2rem)}h2{font-size:1.8rem;margin-bottom:6px}p{margin:6px 0;max-width:68ch}
+.w{max-width:1100px;margin:auto;padding:28px 16px}small,.n{color:var(--mute);font-size:14px}a{color:var(--pos)}
+input,select,button{font:inherit;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:6px 10px;width:100%}
+button{cursor:pointer;font-weight:600}:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--hero);color:#fff}header p{color:#dce8f8}
+.seg{display:flex;gap:8px;margin-top:18px;max-width:460px}.seg button{background:transparent;color:#fff;border-color:#ffffff80}.seg [aria-pressed=true]{background:var(--y);color:#111;border-color:var(--y)}
+</style>
+<header><div class="w"><h1 id="tit"></h1><p id="sub"></p>
+<div class="seg" role="group" aria-label="Escenario"><button id="s-medio">Precio medio</button><button id="s-buena">Buena compra</button></div>
+<p id="esc" style="font-size:15px"></p></div></header>
+<style>#g{height:min(62vh,520px);margin:0 -8px;position:relative}.key{display:flex;flex-wrap:wrap;gap:6px 18px}.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}#reset{width:auto;margin-top:8px}</style>
+<style>
+.chips{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 10px;margin:0 -3px}.chips button{flex:none;width:auto;border-radius:22px;padding:6px 16px}.chips [aria-pressed=true]{background:var(--hero);color:#fff;border-color:var(--hero)}
+.ff{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.ff label{font-size:14px;color:var(--mute)}
+#bm button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;font-weight:400;padding:9px 6px}#bm span:last-child{grid-column:1/-1}
+</style>
+<section class="w" style="padding-bottom:0"><h2>Elige marca</h2><div class="chips" id="chips"></div>
+<div class="ff"><label>Precio de compra<select id="f-max"><option value="12000">Hasta 12.000 €</option><option value="20000">Hasta 20.000 €</option><option value="35000">Hasta 35.000 €</option><option value="60000">Hasta 60.000 €</option><option value="0">Sin límite</option></select></label><label>Antigüedad<select id="f-ano"><option value="2019">Hasta 2019</option><option value="0">Todos los años</option></select></label><label>Tipo de comparación<select id="f-tipo"><option value="">Todas</option><option value="p">Por motor</option><option value="m">Media por modelo</option></select></label><label>Muestra<select id="f-n"><option value="10">10 o más anuncios</option><option value="0">Todas</option></select></label><label>Ordenar por<select id="f-ord"><option value="neto">Beneficio neto</option><option value="pct">Rentabilidad sobre la compra</option><option value="B">Precio más bajo</option></select></label></div></section>
+<section class="w" id="bmw-s"><h2>Ranking de marcas</h2><p class="n">Mejor resultado de cada marca con estos filtros. Toca una para ver sus modelos.</p><div id="bm"></div></section>
+<section class="w"><h2 id="gt"></h2>
+<div class="key n"><span><i style="background:var(--pos)"></i>Ganas dinero</span><span><i style="background:var(--neg)"></i>Pierdes dinero</span><span>El plano gris es beneficio cero. Gira con el dedo y toca un punto.</span></div>
+<div id="g"><p class="n">Cargando la gráfica 3D…</p></div><button id="reset">Volver a la vista inicial</button></section>
+<style>
+.cols{display:grid;gap:32px}@media(min-width:900px){.cols{grid-template-columns:3fr 2fr}}
+#rank button{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:0 10px;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 6px;font-weight:400;background:none}
+#rank [aria-pressed=true]{background:var(--soft)}#rank b{text-align:right;font-variant-numeric:tabular-nums}
+.bar{grid-column:1/-1;height:8px;position:relative;margin-top:5px}.bar i{position:absolute;height:8px;border-radius:3px}.bar::after{content:"";position:absolute;left:var(--z);top:-2px;height:12px;border-left:2px solid var(--mute)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td{padding:7px 0;border-bottom:1px solid var(--line)}td+td{text-align:right;white-space:nowrap}tr.t td{font-weight:600;border-bottom:2px solid var(--ink)}
+.max{background:var(--y);color:#111;padding:14px 16px;border-radius:8px;margin:14px 0}.max .big{font-size:2.3rem;font-weight:700}
+</style>
+<section class="w cols"><div><h2>Ranking por beneficio neto</h2><p class="n">Por coche vendido. Toca uno para ver sus cuentas.</p><div id="rank"></div><button id="mas" style="margin-top:12px"></button></div>
+<div><h2 id="dt"></h2><div class="max"><span id="ml"></span><div class="big" id="mx"></div></div><table id="det"></table><p class="n" id="dn"></p></div></section>
+<style>.soft{background:var(--soft)}.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0;align-items:end}.f label{font-size:14px;color:var(--mute)}.go{background:var(--hero);color:#fff;border:0}</style>
+<section class="w" id="sem-s"><h2>Revisión semanal</h2><p id="sem-r">Todavía no hay revisiones guardadas. Se muestran los datos iniciales.</p><div id="sem"></div><p class="n" id="sem-e">Conectando con la base de datos…</p></section>
+<section class="soft"><div class="w"><h2>Analiza un anuncio real</h2><p>Copia el precio del anuncio alemán y el de un coche equivalente en España: mismo motor, año, kilómetros y acabado. Aquí no se aplica ningún descuento.</p>
+<form id="ad" class="f"><label>Marca<input id="a-b" list="marcas" required maxlength="24" placeholder="BMW"><datalist id="marcas"></datalist></label><label>Modelo<input id="a-m" required maxlength="40" placeholder="320d Touring"></label><label>Año<input id="a-a" type="number" min="1990" max="2030" required placeholder="2022"></label><label>Precio en Alemania (€)<input id="a-de" type="number" min="1" required placeholder="23900"></label><label>Precio de venta en España (€)<input id="a-es" type="number" min="1" required placeholder="29500"></label><label>Emisiones de CO₂<select id="a-co"></select></label><button class="go">Calcular y guardar</button></form>
+<p id="msg" class="n" role="status"></p><div id="mine"></div></div></section>
+<section class="w"><h2>Ajusta los supuestos</h2><p class="n">Son estimaciones mías salvo los tramos de CO₂. Cámbialas cuando tengas presupuestos reales.</p><div class="f" id="cfg"></div><button id="def" style="width:auto">Restaurar valores</button></section>
+<section class="w"><h2>De dónde salen los precios</h2><p>Son precios de anuncio, no de venta final. Hay dos tipos de comparación:</p><p><b>Por motor.</b> Comparador de Coches1, una empresa que importa coches, así que tiene interés en que importar salga bien. Su precio incluye compra, transporte, ITV, homologación y gestión. No menciona el impuesto de matriculación, así que la app lo suma; puedes cambiarlo en los supuestos.</p><p><b>Media por modelo.</b> AutoScout24 en Alemania, y Dobacar, DeAutos o AutoUncle en España. Mezcla motores, kilómetros y acabados.</p><p>El impuesto de matriculación se aproxima con el precio español y un tramo de CO₂ estimado por modelo; el oficial usa las emisiones de cada coche y las tablas de Hacienda. El IVA supone compra a particular o en régimen de margen (REBU).</p><p>No están todos los modelos: solo los que tienen precio comparable en los dos países. Puedes añadirlos con anuncios concretos.</p><div id="src"></div><p class="n" id="upd"></p></section>
+<script src="datos.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),eur=n=>(n<0&&Math.round(n)?'−':'')+Math.abs(Math.round(n)).toLocaleString('es-ES',{useGrouping:'always'})+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('coches-'+k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem('coches-'+k,JSON.stringify(v));return true}catch{return false}};
+const CO=[[0,'Hasta 120 g/km: 0 %'],[4.75,'121-160 g/km: 4,75 %'],[9.75,'161-200 g/km: 9,75 %'],[14.75,'Más de 200 g/km: 14,75 %']];
+const DEF={obj:1000,desc:10,reb:5,co:4.75,tra:700,tram:290,pp:500,gar:300,fijo:80,irpf:30,anual:4,inc:0};
+const LAB={obj:'Objetivo neto por coche (€)',desc:'Compra por debajo del precio medio (%)',reb:'Venta por debajo del anuncio (%)',co:'Tramo de CO₂ general',tra:'Viaje conduciendo tú (€)',tram:'ITV, DGT y placas (€)',pp:'Puesta a punto (€)',gar:'Reserva para garantía (€)',fijo:'Cuota de autónomos al mes (€)',anual:'Coches vendidos al año',irpf:'IRPF sobre el beneficio (%)',inc:'¿El dato por motor ya incluye matriculación?'};
+let c={...DEF,...load('cfg2',{})},esce=load('esc','buena'),mine=load('mios',[]),sel=null;
+// Cuenta completa de un coche. Los anuncios propios no llevan descuentos.
+// En las filas por motor (p) el precio alemán ya incluye transporte y trámites: se separan para aplicar el descuento y el IVA solo a la compra.
+function calc(r){
+ const k=r.own||esce==='medio',t=(r.co??c.co)/100,iedmt=r.es/(1.21+t)*t,pub=r.p?r.de-c.tra-c.tram-(+c.inc?iedmt:0):r.de;
+ const B=pub*(1-(k?0:c.desc)/100),S=r.es*(1-(k?0:c.reb)/100);
+ const iva=Math.max(0,S-B)*21/121,cost=c.tra+c.tram+c.pp+c.gar,fijo=c.fijo*12/Math.max(c.anual,1);
+ const bruto=S-B-iva-iedmt-cost-fijo,irpf=Math.max(0,bruto)*c.irpf/100,neto=bruto-irpf;
+ return{...r,B,S,iedmt,iva,fijo,irpf,neto,pct:neto/B,max:S-1.21*(c.obj/(1-Math.min(c.irpf,90)/100)+fijo+iedmt+cost)}
+}
+// Base de datos: cada revisión semanal es un documento de «semanas» con {fecha, resumen, cambios:[{id,de,nDe,es,nEs}], nuevas:[fila]}.
+const BASE=DATOS.filas.map(r=>({...r})),clave=r=>[r.b,r.m,r.v||'',r.a,r.p?1:0].join('|'),num=x=>Number.isFinite(+x)&&+x>0;
+function aplicar(semanas){
+ const M=new Map(BASE.map(r=>[clave(r),{...r}])),ult=[];
+ semanas.sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha))).forEach((s,i)=>{const fin=i===semanas.length-1;
+  for(const c of Array.isArray(s.cambios)?s.cambios:[]){const r=M.get(String(c.id));if(!r)continue;const antes={de:r.de,es:r.es};for(const k of['de','es'])if(num(c[k]))r[k]=+c[k];for(const k of['nDe','nEs'])if(num(c[k]))r[k]=+c[k];if(fin)ult.push({r,antes})}
+  for(const n of Array.isArray(s.nuevas)?s.nuevas:[]){if(!n.b||!n.m||!num(n.a)||!num(n.de)||!num(n.es))continue;const r={b:String(n.b),m:String(n.m),v:String(n.v||''),a:+n.a,de:+n.de,nDe:+n.nDe||0,es:+n.es,nEs:+n.nEs||0};if(n.p)r.p=1;if(Number.isFinite(n.co))r.co=n.co;if(n.k)r.k=String(n.k);M.set(clave(r),r);if(fin)ult.push({r,nueva:1})}});
+ DATOS.filas=[...M.values()];const s=semanas.at(-1);if(!s)return;
+ const f=String(s.fecha).split('-').reverse().join('/'),d=(a,b)=>a===b?'sin cambio':(b>a?'+':'−')+Math.abs(Math.round(b-a)).toLocaleString('es-ES')+' €';
+ $('sem-r').textContent=`${f}. ${s.resumen||''}`;
+ $('sem').innerHTML=ult.length?'<table>'+ult.slice(0,20).map(({r,antes,nueva})=>`<tr><td>${esc(r.b+' '+r.m+(r.v?' '+r.v:'')+' '+r.a)}</td><td style="white-space:normal">${nueva?'Nuevo':`Alemania ${d(antes.de,r.de)}<br>España ${d(antes.es,r.es)}`}</td></tr>`).join('')+'</table>':'';
+ $('sem-e').textContent=`${semanas.length} ${semanas.length===1?'revisión guardada':'revisiones guardadas'}.`;
+}
+const BR=['Volkswagen','Audi','BMW','Mercedes-Benz','Porsche','Opel','Cupra','Skoda','Toyota','Mazda','Volvo','Seat','Mini','Ford','Hyundai','Kia','Tesla'];
+mine=mine.map(x=>x.b?x:{...x,b:BR.find(b=>x.m.toLowerCase().startsWith(b.toLowerCase().split('-')[0]))||'Otras'});
+const mod=r=>r.m+(r.v?' '+r.v:''),id=r=>r.own?'o'+r.id:[r.b,r.m,r.v,r.a,r.p?1:0].join('|'),name=r=>(r.own&&r.m.toLowerCase().startsWith(r.b.toLowerCase())||r.b==='Otras'?'':r.b+' ')+mod(r)+' '+r.a;
+let f={b:'',ano:'2019',max:'20000',tipo:'',n:'10',ord:'neto',...load('filtro2',{})},full=false;
+const css=v=>{const e=document.createElement('i');e.style.color=`var(${v})`;document.body.append(e);const x=getComputedStyle(e).color;e.remove();return x};
+function draw(){
+ const todo=[...DATOS.filas,...mine.map(r=>({...r,own:1}))].map(calc),pasa=r=>r.own||((!+f.ano||r.a<=+f.ano)&&(!+f.max||r.B<=+f.max)&&(!f.tipo||(f.tipo==='p')===!!r.p)&&(r.nEs>=+f.n&&r.nDe>=+f.n));
+ const vis=todo.filter(pasa),cmp=f.ord==='B'?(a,b)=>a.B-b.B:(a,b)=>b[f.ord]-a[f.ord];
+ const marcas=[...new Set([...BR,...DATOS.filas.map(r=>r.b),...mine.map(r=>r.b)])];if(f.b&&!marcas.includes(f.b))f.b='';
+ $('chips').innerHTML=['',...marcas].map(b=>`<button data-b="${esc(b)}" aria-pressed="${f.b===b}">${esc(b||'Todas')}</button>`).join('');
+ $('marcas').innerHTML=BR.map(b=>`<option value="${b}">`).join('');
+ const all=vis.filter(r=>!f.b||r.b===f.b).sort(cmp),base=all.filter(r=>!r.own),ok=base.filter(r=>r.neto>0),best=[...base].sort((a,b)=>b.neto-a.neto)[0];
+ $('tit').textContent=!base.length?'No hay datos con estos filtros':ok.length?`${ok.length} de ${base.length} opciones ${ok.length>1?'dejan':'deja'} beneficio`:'Ninguna opción deja beneficio';
+ $('sub').textContent=best?`${f.b||'Todas las marcas'}. La mejor es ${name(best)}: ${eur(best.neto)} netos por coche, con ${best.nEs} anuncios españoles de referencia.`:'Amplía el presupuesto o los años, o incluye las muestras pequeñas.';
+ $('esc').textContent=esce==='medio'?'Compras y vendes al precio medio publicado.':`Compras un ${c.desc} % por debajo del precio medio alemán y vendes un ${c.reb} % por debajo del anuncio español.`;
+ for(const s of['medio','buena'])$('s-'+s).setAttribute('aria-pressed',esce===s);
+ $('bmw-s').hidden=!!f.b;
+ $('bm').innerHTML=marcas.map(b=>{const g=vis.filter(r=>r.b===b).sort((a,b)=>b.neto-a.neto);return{b,g}}).sort((x,y)=>(y.g[0]?.neto??-1e9)-(x.g[0]?.neto??-1e9)).map(({b,g})=>`<button data-b="${esc(b)}"><b>${esc(b)}</b><b style="color:var(${g[0]?.neto>0?'--pos':g[0]?'--neg':'--mute'})">${g[0]?eur(g[0].neto):'Sin datos'}</b><span class="n">${g[0]?`${esc(mod(g[0]))} ${g[0].a}. ${g.filter(r=>r.neto>0).length} de ${g.length} con beneficio`:'Cambia los filtros para verla'}</span></button>`).join('');
+ $('gt').textContent=`${f.b?'Modelo':'Marca'}, precio de compra y beneficio neto`;
+ $('mine').innerHTML=mine.map(x=>`<div style="display:flex;gap:10px;align-items:center;margin:6px 0"><span style="flex:1">${esc(name({...x,own:1}))}: <b>${eur(calc({...x,own:1}).neto)}</b> netos</span><button data-d="${esc(x.id)}" style="width:auto">Borrar</button></div>`).join('');
+ document.querySelector('.cols').hidden=!all.length;if(!all.length){plot([]);return}
+ if(!all.some(r=>id(r)===sel))sel=id(all[0]);
+ const lo=Math.min(0,...all.map(r=>r.neto)),hi=Math.max(0,...all.map(r=>r.neto)),sp=hi-lo||1,z=-lo/sp*100;
+ $('mas').hidden=all.length<=12;$('mas').textContent=full?'Ver solo los 12 primeros':`Ver los ${all.length}`;
+ $('rank').innerHTML=(full?all:all.slice(0,12)).map(r=>{const w=Math.abs(r.neto)/sp*100;return`<button data-i="${esc(id(r))}" aria-pressed="${id(r)===sel}"><span>${esc(name(r))}${r.own?' <small>(tu anuncio)</small>':r.p?'':' <small>(media)</small>'}</span><b>${eur(r.neto)}</b><span class="bar" style="--z:${z}%"><i style="left:${r.neto<0?z-w:z}%;width:${w}%;background:var(${r.neto>0?'--pos':'--neg'})"></i></span></button>`}).join('');
+ const r=all.find(x=>id(x)===sel);
+ $('dt').textContent=name(r);$('ml').textContent=`Para ganar ${eur(c.obj)} netos, paga como máximo en Alemania`;$('mx').textContent=r.max>0?eur(r.max):'No es posible';
+ $('det').innerHTML=[['Venta en España',r.S],['Compra en Alemania',-r.B],['Viaje',-c.tra],['ITV, DGT y placas',-c.tram],['Impuesto de matriculación',-r.iedmt],['Puesta a punto',-c.pp],['Reserva para garantía',-c.gar],['IVA sobre el margen',-r.iva],['Cuota de autónomos',-r.fijo],['IRPF',-r.irpf]].map(([a,b])=>`<tr><td>${a}</td><td>${eur(b)}</td></tr>`).join('')+`<tr class="t"><td>Beneficio neto</td><td>${eur(r.neto)}</td></tr>`;
+ $('dn').textContent=`Ganarías unos ${eur(Math.max(0,r.neto)*c.anual)} al año vendiendo ${c.anual}. `+(r.own?'Con los precios que has escrito, sin descuentos.':`${r.p?'Comparación por motor. Precio publicado, con la importación incluida':'Media del modelo. Precio publicado'}: ${eur(r.de)} en Alemania (${r.nDe.toLocaleString('es-ES')} anuncios) y ${eur(r.es)} en España (${r.nEs} anuncios${r.nEs<30?', muestra pequeña':''}).${r.k?' '+r.k+'.':''}`);
+ plot(all)
+}
+const vista=()=>{const k=innerWidth<600?1.5:.92;return{eye:{x:1.55*k,y:-1.75*k,z:.75*k},center:{x:0,y:0,z:-.1}}};
+let cam=vista(),bound=false;
+function plot(all){
+ if(!self.Plotly)return;$('g').style.visibility=all.length?'':'hidden';if(!all.length)return;
+ const K=r=>f.b?r.m:r.b,ms=[...new Set(all.map(K))],X=r=>ms.indexOf(K(r)),ink=css('--ink'),line=css('--line'),P=css('--pos'),N=css('--neg');
+ const px=all.map(r=>r.B),y0=Math.min(...px)*.95,y1=Math.max(...px)*1.03,ax=t=>({title:{text:t,font:{size:12}},color:ink,gridcolor:line,zerolinecolor:line,tickfont:{size:10},showspikes:false});
+ const sx=[],sy=[],sz=[];all.forEach(r=>{sx.push(X(r),X(r),null);sy.push(r.B,r.B,null);sz.push(0,r.neto,null)});
+ const T=[{type:'surface',x:[-.5,ms.length-.5],y:[y0,y1],z:[[0,0],[0,0]],opacity:.22,showscale:false,hoverinfo:'skip',colorscale:[[0,'#8a97ab'],[1,'#8a97ab']]},
+ {type:'scatter3d',mode:'lines',x:sx,y:sy,z:sz,line:{color:'#8a97ab',width:3},hoverinfo:'skip'},
+ {type:'scatter3d',mode:all.length<=22?'markers+text':'markers',x:all.map(X),y:px,z:all.map(r=>r.neto),customdata:all.map(id),text:all.map(r=>String(r.a)),textfont:{size:10,color:ink},textposition:'top center',marker:{size:all.map(r=>id(r)===sel?12:all.length>40?6:9),color:all.map(r=>r.neto>0?P:N)},hovertext:all.map(r=>`${esc(name(r))}<br>Compra: ${eur(r.B)}<br>Neto: ${eur(r.neto)}`),hoverinfo:'text'}];
+ const L={showlegend:false,margin:{l:0,r:0,t:0,b:0},paper_bgcolor:'rgba(0,0,0,0)',font:{family:'Barlow, sans-serif',color:ink},scene:{camera:cam,aspectratio:{x:1.25,y:1,z:.85},xaxis:{...ax(''),tickvals:ms.map((_,i)=>i),ticktext:ms.map(esc),range:[-.5,ms.length-.5]},yaxis:{...ax('Compra (€)'),range:[y0,y1],tickformat:'.2s',nticks:5},zaxis:{...ax('Neto (€)'),tickformat:'.2s',nticks:6}}};
+ if(!bound)$('g').textContent='';
+ Plotly.react('g',T,L,{displayModeBar:false,responsive:true}).then(()=>{if(bound)return;bound=true;
+  $('g').on('plotly_click',e=>{const i=e.points[0]?.customdata;if(i){sel=i;setTimeout(draw)}});$('g').on('plotly_relayout',e=>{if(e['scene.camera'])cam=e['scene.camera']})
+ }).catch(()=>{$('g').innerHTML='<p>Este navegador no puede mostrar la gráfica 3D. El ranking tiene los mismos datos.</p>'})
+}
+$('a-co').innerHTML=CO.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');$('a-co').value=4.75;
+function form(){$('cfg').innerHTML=Object.keys(LAB).map(k=>`<label>${LAB[k]}${k==='inc'?`<select id="c-inc"><option value="0">No, súmalo</option><option value="1">Sí</option></select>`:k==='co'?`<select id="c-co">${CO.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>`:`<input id="c-${k}" type="number" inputmode="decimal" min="${k==='anual'?1:0}" step="any" value="${c[k]}">`}</label>`).join('');$('c-co').value=c.co;$('c-inc').value=c.inc}
+$('cfg').addEventListener('input',e=>{const k=e.target.id.slice(2),v=parseFloat(e.target.value);if(v>=0){c[k]=v;save('cfg2',c);draw()}});
+$('def').onclick=()=>{c={...DEF};save('cfg2',c);form();draw()};
+for(const s of['medio','buena'])$('s-'+s).onclick=()=>{esce=s;save('esc',s);draw()};
+$('rank').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=b.dataset.i;draw();if(innerWidth<900)$('dt').scrollIntoView({block:'start'})};
+for(const i of['chips','bm'])$(i).onclick=e=>{const b=e.target.closest('button');if(!b)return;f.b=b.dataset.b;full=false;save('filtro2',f);draw();document.querySelector('#chips [aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'});if(i==='bm')$('chips').parentElement.scrollIntoView()};
+for(const k of['ano','max','tipo','n','ord']){$('f-'+k).value=f[k];$('f-'+k).onchange=e=>{f[k]=e.target.value;save('filtro2',f);draw()}}
+$('mas').onclick=()=>{full=!full;draw()};
+$('mine').onclick=e=>{const d=e.target.dataset.d;if(d){mine=mine.filter(x=>String(x.id)!==d);save('mios',mine);draw()}};
+const AF=['a-b','a-m','a-a','a-de','a-es','a-co'],dr=load('borrador',{});AF.forEach(i=>{if(dr[i])$(i).value=dr[i]});
+$('ad').oninput=()=>save('borrador',Object.fromEntries(AF.map(i=>[i,$(i).value])));
+$('ad').onsubmit=e=>{e.preventDefault();const r={id:Date.now(),b:BR.find(b=>b.toLowerCase()===$('a-b').value.trim().toLowerCase())||$('a-b').value.trim(),m:$('a-m').value.trim(),a:+$('a-a').value,de:+$('a-de').value,es:+$('a-es').value,co:+$('a-co').value};mine.push(r);const s=save('mios',mine),x=calc({...r,own:1});f.b='';sel='o'+r.id;$('msg').textContent=`${name({...r,own:1})}: ${eur(x.neto)} netos. ${x.max>0?'Precio máximo para tu objetivo: '+eur(x.max)+'.':''}${s?'':' No se ha podido guardar en este navegador.'}`;e.target.reset();$('a-co').value=4.75;save('borrador',{});draw()};
+$('reset').onclick=()=>{cam=vista();if(self.Plotly&&bound)Plotly.relayout('g',{'scene.camera':cam})};
+$('src').innerHTML=`<p><b>Por motor, todas las marcas</b>: <a href="${esc(DATOS.porMotor[0])}">Coches1</a> <small>(análisis del ${esc(DATOS.porMotor[1])})</small></p>`+Object.entries(DATOS.fuentes).map(([m,[d,e,f]])=>`<p><b>${esc(m)}</b>: <a href="${esc(d)}">Alemania</a>, <a href="${esc(e)}">España</a> <small>(dato español del ${esc(f)})</small></p>`).join('');
+$('upd').textContent=`Datos recogidos el ${DATOS.actualizado.split('-').reverse().join('/')}. Los de Alemania proceden de páginas indexadas en los últimos meses de 2026, sin fecha exacta. Las revisiones semanales se guardan aparte, en la base de datos.`;
+form();draw();
+(async()=>{const sin=()=>{$('sem-e').textContent='Sin conexión con la base de datos: ves los datos guardados en la app.'};
+ try{const db=await self.claude?.use?.('db');if(!db)return sin();
+  db.collection('semanas').onSnapshot(s=>{aplicar(s.docs.map(x=>({...x.data()})));if(!s.docs.length)$('sem-e').textContent='Base de datos conectada, sin revisiones todavía.';draw()},sin)}catch{sin()}})();
+self.pintar=draw;matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-gl3d-dist-min@2.35.2/plotly-gl3d.min.js" onload="pintar()" onerror="document.getElementById('g').textContent='No se ha podido cargar la gráfica 3D. El ranking tiene los mismos datos.'"></script>
+</body></html>
