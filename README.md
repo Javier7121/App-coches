@@ -3,6 +3,7 @@
 Compara el precio publicado de coches usados en Alemania y España y calcula el beneficio neto por marca, modelo y año. Por defecto supone 4 coches al año, de hasta 2019, traídos conduciendo.
 
 - `index.html`: la app (filtros y ranking por marca, gráfica 3D, cuentas por coche y analizador de anuncios).
+- `ofertas.js`: anuncios reales de Alemania con enlace directo, medianas españolas y coches parecidos vistos en España.
 - `datos.js`: los precios, con fuente y número de anuncios.
 - `.claude/skills/actualizar-precios/SKILL.md`: instrucciones para que Claude Code actualice los datos.
 
@@ -16,3 +17,6 @@ Abre `index.html` en un navegador; no hay que instalar nada.
 
 ## Revisiones semanales
 La app publicada en Claude guarda cada revisión en su base de datos. La carpeta `semanas/` tiene una copia de cada una. Abierta fuera de Claude, la app usa solo `datos.js`.
+
+## Ofertas
+Cada oferta lleva la fecha en que se vio y puede haberse vendido. Las de Autohero son solo referencia de precio: sus condiciones de venta (agosto de 2025) excluyen a los comerciantes que compran para revender. La ficha de cada coche enlaza a búsquedas en mobile.de, Kleinanzeigen y AutoScout24.

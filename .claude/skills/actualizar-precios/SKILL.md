@@ -8,3 +8,8 @@ description: Actualiza los precios de Alemania y España en datos.js. Usar cuand
 4. `co` es el tramo estimado del impuesto de matriculación (0, 4.75, 9.75 o 14.75).
 5. Abre la app y comprueba que carga sin errores.
 6. Resume qué ha cambiado y qué combinaciones pasan a dar beneficio o dejan de darlo.
+
+## Ofertas (`ofertas.js`)
+- Guarda solo anuncios leídos en páginas públicas, con enlace directo, precio, año, km, cambio y CO2. Unas decenas como máximo; nada de descargas masivas. No uses copias antiguas: quita los anuncios vendidos y pon la fecha en `visto`.
+- No inventes el precio español. Si el motor no es comparable con la media (GTI, RS, S), escribe el motivo en `nc` y la app pedirá el precio.
+- Mantén el aviso de que Autohero excluye a revendedores profesionales.
