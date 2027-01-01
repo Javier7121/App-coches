@@ -21,5 +21,5 @@ La app publicada en Claude guarda cada revisión en su base de datos. La carpeta
 ## Ofertas
 Cada oferta lleva la fecha en que se vio y puede haberse vendido. Las de Autohero son solo referencia de precio: sus condiciones de venta (agosto de 2025) excluyen a los comerciantes que compran para revender. La ficha de cada coche enlaza a búsquedas en mobile.de, Kleinanzeigen y AutoScout24.
 
-## Nichos
-`nichos` en `ofertas.js` guarda medias por modelo y año de descapotables (SLK 200, Z4, MX-5). Hay pocos anuncios españoles, así que son pistas que hay que comprobar con coches del mismo motor y kilómetros, no beneficios seguros.
+## Mejores anuncios y nichos
+`mejores` en `ofertas.js` guarda anuncios concretos de descapotables (SLK 200, Z4 23i, MX-5) con enlace a AutoUncle, portal y fecha. El precio español se estima para sus kilómetros con anuncios del mismo motor. `nichos` guarda el caso típico (mediana) de cada modelo. Hay pocos anuncios españoles: son pistas que hay que comprobar.
