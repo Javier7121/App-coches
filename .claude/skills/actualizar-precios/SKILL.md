@@ -13,3 +13,9 @@ description: Actualiza los precios de Alemania y España en datos.js. Usar cuand
 - Guarda solo anuncios leídos en páginas públicas, con enlace directo, precio, año, km, cambio y CO2. Unas decenas como máximo; nada de descargas masivas. No uses copias antiguas: quita los anuncios vendidos y pon la fecha en `visto`.
 - No inventes el precio español. Si el motor no es comparable con la media (GTI, RS, S), escribe el motivo en `nc` y la app pedirá el precio.
 - Mantén el aviso de que Autohero excluye a revendedores profesionales.
+
+## Lista de revisión (`revision.js`) y seguimiento
+- Añade `lugar` y `ll` (coordenadas aproximadas) a cada anuncio nuevo de `mejores`, para calcular la distancia y el viaje.
+- No cambies los `id` de los anuncios ni las claves de la lista de revisión: el seguimiento del usuario depende de ellos.
+- El seguimiento está en la colección `seguimiento` de la base de datos. No la borres ni la copies al repositorio.
+- Publica también `revision.js`.

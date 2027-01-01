@@ -23,3 +23,9 @@ Cada oferta lleva la fecha en que se vio y puede haberse vendido. Las de Autoher
 
 ## Mejores anuncios y nichos
 `mejores` en `ofertas.js` guarda anuncios concretos de descapotables (SLK 200, Z4 23i, MX-5) con enlace a AutoUncle, portal y fecha. El precio español se estima para sus kilómetros con anuncios del mismo motor. `nichos` guarda el caso típico (mediana) de cada modelo. Hay pocos anuncios españoles: son pistas que hay que comprobar.
+
+## Seguimiento, revisión y escenarios
+- Cada coche se puede marcar como "Me interesa", "Vendido" o "Descartado", con último precio y nota. Se guarda en el móvil y en la colección `seguimiento` de la base de datos del artefacto, nunca en este repositorio.
+- `revision.js` contiene la lista de revisión (general, fallos por modelo y papeles) y las ciudades.
+- El viaje se calcula con distancias aproximadas (línea recta más un 25 %), en proporción al coste Hamburgo-Madrid, más el trayecto hasta el coche.
+- Escenarios: mal (venta más barata y una avería), normal y bien. Se cambian en Ajustes.
