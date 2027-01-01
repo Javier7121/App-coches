@@ -30,6 +30,40 @@ window.REVISION = {
       ["nivel", "Nivel de aceite correcto, sobre todo en el 2.0"],
       ["capota", "Capota sin roturas, o techo duro que cierra bien"]
     ],
+    "S3": [
+      ["bomba", "Empujador de la bomba de gasolina de alta presión: pide que lo miren, si se gasta daña el árbol de levas"],
+      ["haldex", "Tracción quattro: cambio de aceite del Haldex hecho y que empuje el eje trasero"],
+      ["repro", "¿Está reprogramado o modificado? Puede dar problemas en la ITV"],
+      ["turbo", "Turbo y embrague sin ruidos ni patinazos"]
+    ],
+    "S4": [
+      ["stronic", "S tronic: arranque suave, sin tirones, y cambios de aceite con factura"],
+      ["agua", "Bomba de agua y termostato sin fugas"],
+      ["aceite", "Consumo de aceite y repro: pregunta y busca facturas"],
+      ["frenos", "Frenos y suspensión: son caros de cambiar"]
+    ],
+    "S5": [
+      ["cadena", "Cadena de distribución del V8: sin ruido al arrancar en frío. Está detrás del motor y repararla es muy caro"],
+      ["carbonilla", "Ralentí estable: los 4.2 FSI acumulan carbonilla"],
+      ["embrague", "Embrague en los manuales, y cambio suave en los automáticos"],
+      ["frenos", "Frenos y suspensión: son caros de cambiar"]
+    ],
+    "130i": [
+      ["bomba", "Bomba de agua eléctrica: falla sin avisar. Pregunta si ya se cambió"],
+      ["aceite", "Fugas de aceite en la tapa de balancines y el filtro"],
+      ["vanos", "Ralentí estable y motor que sube bien de vueltas"],
+      ["uso", "Señales de uso en circuito: neumáticos, frenos y suspensión"]
+    ],
+    "A3": [
+      ["cadena", "En el 1.4 TFSI, cadena de distribución: sin ruido al arrancar en frío"],
+      ["correa", "En el 2.0 TDI, correa de distribución y volante bimasa"],
+      ["dsg", "En el S tronic, arranque suave y sin tirones"]
+    ],
+    "A1": [
+      ["cadena", "En el 1.4 TFSI, cadena de distribución: sin ruido al arrancar en frío"],
+      ["dpf", "En el 1.6 TDI, filtro de partículas y válvula EGR sin avisos"],
+      ["dsg", "En el S tronic, arranque suave y sin tirones"]
+    ],
     "Z3": [
       ["subchasis", "Suelo del maletero y anclaje del diferencial: busca grietas o soldaduras"],
       ["refrig", "Refrigeración: radiador, bomba de agua y termostato, sin fugas ni subidas de temperatura"],
