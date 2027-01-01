@@ -23,3 +23,4 @@ description: Actualiza los precios de Alemania y España en datos.js. Usar cuand
 ## Ofertas en la base de datos
 - Colección `ofertas`: un documento por modelo (`g01`…), con `{g, anuncios, nicho, referencias, fecha}`. Cámbialos con `db_write` o `db_write_files` y copia lo mismo en `ofertas.js`.
 - Compara siempre el mismo motor. Pon en `nEs` cuántos anuncios españoles has usado y en `nota` cualquier duda.
+- Actualiza también `venta: {d, n}` de cada documento: mediana de "días en venta" en AutoUncle España del mismo modelo y cuántos anuncios has mirado. Copia lo mismo en `VENTA` de `revision.js`.

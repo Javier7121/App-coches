@@ -29,3 +29,6 @@ La colección `ofertas` de la base de datos del artefacto tiene un documento por
 - `revision.js` contiene la lista de revisión (general, fallos por modelo y papeles) y las ciudades.
 - El viaje se calcula con distancias aproximadas (línea recta más un 25 %), en proporción al coste Hamburgo-Madrid, más el trayecto hasta el coche.
 - Escenarios: mal (venta más barata y una avería), normal y bien. Se cambian en Ajustes.
+
+## Tiempo de venta
+`VENTA` en `revision.js` (y `venta` en los documentos de `ofertas` que lo lleven, que manda sobre el archivo) guarda la mediana de días que llevan anunciados en España los mismos modelos y cuántos se miraron. La app calcula un plazo orientativo; no son ventas cerradas.
