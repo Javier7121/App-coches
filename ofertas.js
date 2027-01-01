@@ -46,11 +46,26 @@ window.OFERTAS = {
     {"id": "07fa5df3", "b": "Volkswagen", "m": "Passat", "v": "2.0 TDI Highline", "a": 2019, "km": 99673, "cambio": "Automático", "comb": "Diésel", "co2": 151, "de": 18490, "url": "https://www.autohero.com/de/volkswagen-passat/id/07fa5df3-7d17-4e6f-a227-3acb56cae1d6/"},
     {"id": "a163191c", "b": "Volkswagen", "m": "Passat", "v": "1.5 TSI", "a": 2019, "km": 95249, "cambio": "Automático", "comb": "Gasolina", "co2": 158, "de": 15650, "url": "https://www.autohero.com/de/volkswagen-passat/id/a163191c-4605-4e68-9114-b2cde5058399/"}
   ],
+  // nichos: medias por modelo y año (no anuncios concretos). nuevo = precio de nuevo estimado, para el impuesto.
+  nichos: [
+    {"id": "n-slk12", "b": "Mercedes-Benz", "m": "SLK", "v": "200", "a": 2012, "km": 97625, "kmEs": "97.000 km aprox.", "co2": 151, "nuevo": 42000, "de": 16025, "nDe": 54, "es": 21350, "nEs": 2, "comb": "Gasolina", "cambio": "", "nota": "Precio español estimado para 97.000 km entre dos anuncios de 2012: 23.900 € con 44.500 km y 17.900 € con 168.000 km. La media española es mayor (24.767 €), pero de coches con muchos menos kilómetros", "srcDe": "https://www.12gebrauchtwagen.de/auto/mercedes-benz/slk-200", "srcEs": "https://www.autouncle.es/es/coches-segunda-mano/Mercedes/SLK200", "mob": "mercedes-benz-slk-200", "kl": "mercedes-slk-200-2012", "as24": "mercedes-benz/slk-200/re_2012"},
+    {"id": "n-z410", "b": "BMW", "m": "Z4", "v": "sDrive", "a": 2010, "km": 126500, "co2": 199, "nuevo": 45000, "de": 19344, "nDe": 46, "es": 24841, "nEs": 9, "comb": "Gasolina", "cambio": "", "nota": "Media de todos los motores, con menos de 10 anuncios en España. Compara siempre el mismo motor: el 23i vale bastante menos que el 35i, y el 35i paga más impuesto", "srcDe": "https://www.12gebrauchtwagen.de/stadt/muenchen/bmw/z4", "srcEs": "https://www.autouncle.es/es/coches-segunda-mano/BMW/Z4/y-2010", "mob": "bmw-z4", "kl": "bmw-z4-2010", "as24": "bmw/z4/re_2010"},
+    {"id": "n-z411", "b": "BMW", "m": "Z4", "v": "sDrive", "a": 2011, "km": 116360, "co2": 199, "nuevo": 45000, "de": 20423, "nDe": 40, "es": 25095, "nEs": 9, "comb": "Gasolina", "cambio": "", "nota": "Media de todos los motores, con menos de 10 anuncios en España. Compara siempre el mismo motor", "srcDe": "https://www.12gebrauchtwagen.de/stadt/muenchen/bmw/z4", "srcEs": "https://www.autouncle.es/es/coches-segunda-mano/BMW/Z4/y-2010", "mob": "bmw-z4", "kl": "bmw-z4-2011", "as24": "bmw/z4/re_2011"},
+    {"id": "n-mx10", "b": "Mazda", "m": "MX-5", "v": "NC", "a": 2010, "km": 90600, "co2": 167, "nuevo": 27000, "de": 11315, "nDe": 18, "es": 15000, "nEs": 1, "comb": "Gasolina", "cambio": "Manual", "nota": "Uso un anuncio español de 2010 con 136.000 km. La media de 2010 era 17.410 €, pero con pocos coches y precios muy dispares; la de 2009 es 14.310 €", "srcDe": "https://www.12gebrauchtwagen.de/auto/mazda/mx-5/y-2017", "srcEs": "https://www.autouncle.es/es/coches-segunda-mano/Mazda/MX5", "mob": "mazda-mx-5", "kl": "mazda-mx-5-2010", "as24": "mazda/mx-5/re_2010"}
+  ],
   medianas: [
     {"b": "Volkswagen", "m": "Golf", "a": 2016, "es": 12650, "nEs": 60},
     {"b": "Audi", "m": "A4", "a": 2018, "es": 16990, "nEs": 17}
   ],
   referencias: [
+    {"m": "Z4", "comb": "Gasolina", "v": "23i 204 CV manual", "a": 2010, "km": 127000, "es": 13900, "f": "Alemania, 12Gebrauchtwagen", "url": "https://www.12gebrauchtwagen.de/stadt/berlin/bmw/z4"},
+    {"m": "Z4", "comb": "Gasolina", "v": "23i 204 CV manual", "a": 2011, "km": 130000, "es": 14900, "f": "Alemania, 12Gebrauchtwagen", "url": "https://www.12gebrauchtwagen.de/stadt/frankfurt-am-main/bmw/z4"},
+    {"m": "Z4", "comb": "Gasolina", "v": "204 CV", "a": 2010, "es": 20700, "f": "España, AutoUncle", "url": "https://www.autouncle.es/es/coches-segunda-mano/BMW/Z4/a/Madrid/Madrid"},
+    {"m": "Z4", "comb": "Gasolina", "v": "204 CV manual", "a": 2011, "es": 20900, "f": "España, AutoUncle", "url": "https://www.autouncle.es/es/coches-segunda-mano/BMW/Z4/g-manual"},
+    {"m": "SLK", "comb": "Gasolina", "v": "200 BlueEfficiency manual", "a": 2012, "km": 44500, "es": 23900, "f": "España, AutoUncle", "url": "https://www.autouncle.es/es/coches-segunda-mano/Mercedes/SLK200/g-manual"},
+    {"m": "SLK", "comb": "Gasolina", "v": "200 184 CV manual", "a": 2013, "km": 99554, "es": 21990, "f": "España, AutoUncle", "url": "https://www.autouncle.es/es/coches-segunda-mano/Mercedes/SLK200/g-manual"},
+    {"m": "SLK", "comb": "Gasolina", "v": "200 184 CV automático", "a": 2012, "km": 168000, "es": 17900, "f": "España, AutoUncle", "url": "https://www.autouncle.es/es/coches-segunda-mano/Mercedes/SLK200/g-automatico"},
+    {"m": "MX-5", "comb": "Gasolina", "v": "MX-5", "a": 2010, "km": 136000, "es": 15000, "f": "España, Milanuncios", "url": "https://www.milanuncios.com/mazda-mx-5-de-segunda-mano/"},
     {"m": "Golf", "comb": "Diésel", "v": "1.6 TDI manual", "a": 2018, "km": 134540, "es": 12299, "f": "Autohero España", "url": "https://www.autohero.com/es/volkswagen-golf-vii/id/390d9890-52b8-4062-8eb5-1d33f67d2e6b/"},
     {"m": "Golf", "comb": "Diésel", "v": "1.6 TDI manual", "a": 2018, "km": 121904, "es": 12899, "f": "Autohero España"},
     {"m": "Golf", "comb": "Diésel", "v": "1.6 TDI automático", "a": 2018, "km": 134848, "es": 13699, "f": "Autohero España"},

@@ -13,10 +13,13 @@ Abre `index.html` en un navegador; no hay que instalar nada.
 - Las comparaciones por motor son de Coches1, una empresa importadora: tiene interés en que importar salga bien. No menciona el impuesto de matriculación y la app lo suma por defecto.
 - Son precios de anuncio, no de venta final, y mezclan motores, kilómetros y acabados.
 - No hay conexión en directo: AutoScout24 y mobile.de restringen la extracción automática. Una conexión en directo requiere un acceso autorizado por ellos.
-- El impuesto de matriculación es una aproximación. Confirma fiscalidad y costes con una gestoría.
+- El impuesto de matriculación es una aproximación; en varios modelos parte de un precio de nuevo estimado y del porcentaje de Hacienda por años. Confirma fiscalidad y costes con una gestoría.
 
 ## Revisiones semanales
 La app publicada en Claude guarda cada revisión en su base de datos. La carpeta `semanas/` tiene una copia de cada una. Abierta fuera de Claude, la app usa solo `datos.js`.
 
 ## Ofertas
 Cada oferta lleva la fecha en que se vio y puede haberse vendido. Las de Autohero son solo referencia de precio: sus condiciones de venta (agosto de 2025) excluyen a los comerciantes que compran para revender. La ficha de cada coche enlaza a búsquedas en mobile.de, Kleinanzeigen y AutoScout24.
+
+## Nichos
+`nichos` en `ofertas.js` guarda medias por modelo y año de descapotables (SLK 200, Z4, MX-5). Hay pocos anuncios españoles, así que son pistas que hay que comprobar con coches del mismo motor y kilómetros, no beneficios seguros.
